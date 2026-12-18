@@ -1292,4 +1292,22 @@
   dark: 44
   light: null
   copy: true
+- id: home_tiles_dark
+  note: "Background of the tile home page (home_tiles), dark theme; the weather picture stays on the plain background"
+  dark: 138
+  light: null
+  copy: true
+  landscape:
+    src: home_tiles/home_tiles_dark_landscape.png
+  portrait:
+    src: home_tiles/home_tiles_dark_portrait.png
+- id: home_tiles_light
+  note: "Background of the tile home page (home_tiles), light theme; the weather picture stays on the plain background"
+  dark: 139
+  light: null
+  copy: true
+  landscape:
+    src: home_tiles/home_tiles_light_landscape.png
+  portrait:
+    src: home_tiles/home_tiles_light_portrait.png
 ...

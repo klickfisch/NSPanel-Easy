@@ -708,6 +708,66 @@ home.time.txt="12:34"
 home.meridiem.txt="PM"
 ```
 
+## Tile home page
+
+The tile home page (`home_page_tiles`), with all items shown.
+It copies everything from the home page's global components, set here through `home.`.
+
+```nextion
+vis_home=262139
+home.time.txt="12:34"
+home.meridiem.txt=" "
+home.date.txt="Wednesday, 25.11"
+home.weather.pic=11
+home.outdoor_temp.txt="8.5 °C"
+home.indr_temp_icon.txt=""
+home.indr_temp.txt="21.6 °C"
+home.value01_icon.txt=""
+home.value01.txt="47 %"
+home.value02_icon.txt=""
+home.value02.txt="715 W"
+home.value03_icon.txt="侀"
+home.value03.txt="1.2 kW"
+home.wifi_icon.txt=""
+home.chip_relay1.txt=""
+home.chip_relay1.pco=64704
+home.chip01.txt=""
+home.chip01.pco=52857
+home.chip02.txt=""
+home.chip02.pco=64164
+home.chip03.txt=""
+home.chip03.pco=1055
+home.left_bt_text.txt="Ceiling lights"
+home.right_bt_text.txt="Desk lamp"
+home.button01.txt=""
+home.button01.pco=64704
+home.button02.txt=""
+home.button03.txt=""
+home.bt_utilities.txt=""
+home.bt_notific.txt=""
+home.bt_qrcode.txt=""
+home.bt_entities.txt=""
+home.button07.txt=""
+home.button07.pco=19818
+home.value04_icon.txt=""
+home.value04.txt="48 %"
+home.button04.txt=""
+home.button05.txt=""
+home.button05.pco=64704
+home.button06.txt=""
+page home_tiles
+```
+
+**US units:**
+
+```nextion
+home.time.txt="12:34"
+home.meridiem.txt="PM"
+home.date.txt="Wednesday, 11/25"
+home.outdoor_temp.txt="47 °F"
+home.indr_temp.txt="70.9 °F"
+```
+
 ## Confirm dialog
 
 The confirmation asked before a button page button runs its action, over the home page.

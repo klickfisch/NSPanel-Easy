@@ -43,6 +43,7 @@ pages = [
     "weather04",
     "weather05",
     "home_simple",
+    "home_tiles",
 ]
 pictures = [
     "picture-0000",
@@ -183,6 +184,8 @@ pictures = [
     "picture-0135",
     "picture-0136",
     "picture-0137",
+    "picture-0138",
+    "picture-0139",
 ]
 fonts = [
     "font-00",

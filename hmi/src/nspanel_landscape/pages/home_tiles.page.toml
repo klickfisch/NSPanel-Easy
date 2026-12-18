@@ -1,0 +1,774 @@
+[page]
+name = "home_tiles"
+type = "page"
+vscope = 1
+sendkey = 3
+x = 0
+y = 0
+w = 480
+h = 320
+sta = 2
+bco = "#000000"
+pic = "picture-0138"
+
+[[component]]
+name = "swipe"
+type = "touch-capture"
+
+[[component]]
+name = "swipestore"
+type = "timer"
+tim = 50
+en = 0
+
+[[component]]
+name = "time"
+type = "text"
+ycen = 1
+sendkey = 3
+x = 305
+y = 0
+w = 62
+h = 34
+sta = 0
+font = "font-03"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#ffffff"
+xcen = 2
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "indr_temp"
+type = "text"
+ycen = 1
+sendkey = 0
+x = 338
+y = 42
+w = 102
+h = 40
+sta = 0
+font = "font-04"
+picc = "picture-0138"
+pco = "#ffffff"
+xcen = 0
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "outdoor_temp"
+type = "text"
+sendkey = 0
+x = 118
+y = 40
+w = 168
+h = 46
+sta = 0
+font = "font-04"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#ffffff"
+xcen = 0
+ycen = 1
+txt = ""
+txt_maxl = 8
+
+[[component]]
+name = "date"
+type = "text"
+sendkey = 3
+x = 118
+y = 86
+w = 168
+h = 34
+sta = 0
+font = "font-01"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#ffffff"
+xcen = 0
+ycen = 1
+txt = ""
+txt_maxl = 25
+
+[[component]]
+name = "weather"
+type = "picture"
+sendkey = 0
+x = 6
+y = 32
+w = 100
+h = 100
+pic = "picture-0001"
+
+[[component]]
+name = "value01"
+type = "text"
+ycen = 1
+sendkey = 0
+x = 42
+y = 133
+w = 68
+h = 24
+sta = 0
+font = "font-01"
+picc = "picture-0138"
+pco = "#cecfce"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "left_bt_text"
+type = "text"
+sendkey = 3
+x = 47
+y = 286
+w = 120
+h = 24
+sta = 0
+font = "font-01"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "right_bt_text"
+type = "text"
+sendkey = 3
+x = 288
+y = 286
+w = 120
+h = 24
+sta = 0
+font = "font-01"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 20
+
+[[component]]
+name = "chip_relay1"
+type = "text"
+sendkey = 3
+x = 13
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip_relay2"
+type = "text"
+sendkey = 3
+x = 42
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip_climate"
+type = "text"
+sendkey = 3
+x = 71
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip01"
+type = "text"
+sendkey = 3
+x = 100
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip02"
+type = "text"
+sendkey = 3
+x = 129
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip03"
+type = "text"
+sendkey = 3
+x = 158
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip04"
+type = "text"
+sendkey = 3
+x = 187
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip05"
+type = "text"
+sendkey = 3
+x = 216
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip06"
+type = "text"
+sendkey = 3
+x = 245
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "chip07"
+type = "text"
+sendkey = 3
+x = 274
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "value01_icon"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 0
+x = 12
+y = 133
+w = 28
+h = 24
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "value04"
+type = "text"
+ycen = 1
+sendkey = 0
+x = 338
+y = 88
+w = 102
+h = 32
+sta = 0
+font = "font-02"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "value04_icon"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 0
+x = 304
+y = 88
+w = 30
+h = 32
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "value02_icon"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 0
+x = 122
+y = 133
+w = 28
+h = 24
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "value02"
+type = "text"
+ycen = 1
+sendkey = 0
+x = 152
+y = 133
+w = 68
+h = 24
+sta = 0
+font = "font-01"
+picc = "picture-0138"
+pco = "#cecfce"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "wifi_icon"
+type = "text"
+sendkey = 3
+x = 414
+y = 2
+w = 30
+h = 30
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#848284"
+txt = ""
+txt_maxl = 5
+
+[[component]]
+name = "indr_temp_icon"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 0
+x = 302
+y = 42
+w = 34
+h = 40
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#ffffff"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "bt_notific"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 386
+y = 0
+w = 28
+h = 34
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "bt_qrcode"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 0
+x = 372
+y = 128
+w = 35
+h = 34
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#ffc107"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "bt_entities"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 336
+y = 226
+w = 106
+h = 58
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#ffc107"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "button07"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 226
+y = 226
+w = 106
+h = 58
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "meridiem"
+type = "text"
+sendkey = 3
+x = 368
+y = 0
+w = 17
+h = 34
+sta = 0
+font = "font-00"
+picc = "picture-0138"
+pco = "#ffffff"
+xcen = 0
+ycen = 1
+txt = ""
+txt_maxl = 6
+
+[[component]]
+name = "lastclick"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 100
+
+[[component]]
+name = "settings_timer"
+type = "timer"
+tim = 1000
+en = 0
+
+[[component]]
+name = "button01"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 6
+y = 162
+w = 106
+h = 58
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "button02"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 116
+y = 162
+w = 106
+h = 58
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "button03"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 226
+y = 162
+w = 106
+h = 58
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "click_comp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 14
+
+[[component]]
+name = "click_timer"
+type = "timer"
+tim = 800
+en = 0
+
+[[component]]
+name = "button04"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 336
+y = 162
+w = 106
+h = 58
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "button05"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 6
+y = 226
+w = 106
+h = 58
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "button06"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 116
+y = 226
+w = 106
+h = 58
+sta = 0
+font = "font-08"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "bt_utilities"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 0
+x = 336
+y = 128
+w = 36
+h = 34
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#ffc107"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "value03_icon"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 0
+x = 232
+y = 133
+w = 28
+h = 24
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#cecfce"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "value03"
+type = "text"
+ycen = 1
+sendkey = 0
+x = 262
+y = 133
+w = 68
+h = 24
+sta = 0
+font = "font-01"
+picc = "picture-0138"
+pco = "#cecfce"
+xcen = 0
+txt = ""
+txt_maxl = 30
+
+[[component]]
+name = "bt_icon"
+type = "text"
+ycen = 1
+xcen = 1
+sendkey = 3
+x = 407
+y = 128
+w = 35
+h = 34
+sta = 0
+font = "SarasaGothicSC-Regular"
+bco = "#000000"
+picc = "picture-0138"
+pco = "#009ee7"
+txt = ""
+txt_maxl = 3
+
+[[component]]
+name = "short_click_tm"
+type = "timer"
+tim = 100
+en = 0
+
+[[component]]
+name = "units_sep"
+type = "variable"
+sta = 1
+txt = " "
+txt_maxl = 5
+
+[[component]]
+name = "dec_sep"
+type = "variable"
+sta = 1
+txt = "."
+txt_maxl = 1
+
+[[component]]
+name = "tenths_txt"
+type = "variable"
+sta = 1
+txt = ""
+
+[[component]]
+name = "tenths_tmp"
+type = "variable"
+sta = 1
+txt = ""
+txt_maxl = 6
+
+[[component]]
+name = "tm_sync"
+type = "timer"
+tim = 1000
+en = 0
+
+[[component]]
+name = "vis_shown"
+type = "variable"
+sta = 0
+val = -1

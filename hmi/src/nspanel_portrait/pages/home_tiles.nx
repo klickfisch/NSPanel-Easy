@@ -1,0 +1,572 @@
+on home_tiles.load:
+  back_page_id=home_page_id
+  // restore chips
+  for(sys0=11;sys0<=20;sys0++)
+  {
+    b[sys0].font=chip_font
+  }
+  // set component visibility
+  sys0=vis_home
+  for(sys1=0;sys1<=17;sys1++)
+  {
+    sys2=sys0%2
+    sys0=sys0/2
+    if(sys1==0)
+    {
+      vis indr_temp,sys2
+      vis indr_temp_icon,sys2
+    }else if(sys1==1)
+    {
+      vis outdoor_temp,sys2
+    }else if(sys1==2)
+    {
+      vis bt_icon,sys2
+    }else if(sys1==3)
+    {
+      vis bt_utilities,sys2
+    }else if(sys1==4)
+    {
+      vis bt_notific,sys2
+    }else if(sys1==5)
+    {
+      vis bt_qrcode,sys2
+    }else if(sys1==6)
+    {
+      vis bt_entities,sys2
+    }else if(sys1==7)
+    {
+      vis button01,sys2
+    }else if(sys1==8)
+    {
+      vis button02,sys2
+    }else if(sys1==9)
+    {
+      vis button03,sys2
+    }else if(sys1==10)
+    {
+      vis button04,sys2
+    }else if(sys1==11)
+    {
+      vis button05,sys2
+    }else if(sys1==12)
+    {
+      vis button06,sys2
+    }else if(sys1==13)
+    {
+      vis button07,sys2
+    }else if(sys1==14)
+    {
+      vis value01,sys2
+      vis value01_icon,sys2
+    }else if(sys1==15)
+    {
+      vis value02,sys2
+      vis value02_icon,sys2
+    }else if(sys1==16)
+    {
+      vis value03,sys2
+      vis value03_icon,sys2
+    }else
+    {
+      vis value04,sys2
+      vis value04_icon,sys2
+    }
+  }
+  // HW Button's labels
+  if(display_mode==3)
+  {
+    vis left_bt_text,0
+    vis right_bt_text,0
+  }
+  // Light theme: background picture and the components that crop it
+  if(theme==1)
+  {
+    b[0].pic=@pic(picture-0139)
+    time.picc=@pic(picture-0139)
+    indr_temp.picc=@pic(picture-0139)
+    outdoor_temp.picc=@pic(picture-0139)
+    date.picc=@pic(picture-0139)
+    value01.picc=@pic(picture-0139)
+    left_bt_text.picc=@pic(picture-0139)
+    right_bt_text.picc=@pic(picture-0139)
+    chip_relay1.picc=@pic(picture-0139)
+    chip_relay2.picc=@pic(picture-0139)
+    chip_climate.picc=@pic(picture-0139)
+    chip01.picc=@pic(picture-0139)
+    chip02.picc=@pic(picture-0139)
+    chip03.picc=@pic(picture-0139)
+    chip04.picc=@pic(picture-0139)
+    chip05.picc=@pic(picture-0139)
+    chip06.picc=@pic(picture-0139)
+    chip07.picc=@pic(picture-0139)
+    value01_icon.picc=@pic(picture-0139)
+    value03.picc=@pic(picture-0139)
+    value03_icon.picc=@pic(picture-0139)
+    value02_icon.picc=@pic(picture-0139)
+    value02.picc=@pic(picture-0139)
+    wifi_icon.picc=@pic(picture-0139)
+    indr_temp_icon.picc=@pic(picture-0139)
+    bt_notific.picc=@pic(picture-0139)
+    bt_qrcode.picc=@pic(picture-0139)
+    bt_entities.picc=@pic(picture-0139)
+    button07.picc=@pic(picture-0139)
+    meridiem.picc=@pic(picture-0139)
+    button01.picc=@pic(picture-0139)
+    button02.picc=@pic(picture-0139)
+    button03.picc=@pic(picture-0139)
+    button04.picc=@pic(picture-0139)
+    button05.picc=@pic(picture-0139)
+    button06.picc=@pic(picture-0139)
+    bt_utilities.picc=@pic(picture-0139)
+    value04_icon.picc=@pic(picture-0139)
+    value04.picc=@pic(picture-0139)
+    bt_icon.picc=@pic(picture-0139)
+  }
+  // The page shows copies of home's global components: first copy right away, then every second
+  vis_shown.val=vis_home
+  tm_sync.tim=50
+  tm_sync.en=1
+  sendme
+
+on swipe.down:
+  // The swipe starts where the touch does, so a tap lifted before the first swipestore tick is not
+  // compared with the position left by an earlier touch (#891)
+  swipex=tch0
+  swipey=tch1
+  swipestore.en=1 // Start swipestore timer
+  dim=brightness // Set brightness to saved value (from HA)
+
+on swipe.up:
+  swipestore.en=0
+  // Touch has ended, x
+  if(tch0==0)
+  {
+    swipec=swipex-tch2
+    // From Left to Right
+    if(swipec>swipedx)
+    {
+      // Navigate back based on active status
+      if(api==0)
+      {
+        call report_api_unavailable
+      }else if(is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }else if(is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }else if(is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }else if(is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }
+    }
+    // Right to Left swipe now navigates to home, looping back to the start.
+    swipec2=0-swipedx
+    if(swipec<swipec2)
+    {
+      // Navigate back based on active status
+      if(api==0)
+      {
+        call report_api_unavailable
+      }else if(is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }else if(is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }else if(is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }else if(is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }
+    }
+  }
+  // Touch has ended, y
+  if(tch1==0)
+  {
+    swipec=swipey-tch3
+    // From Up to Down
+    if(swipec>100)
+    {
+      if(api==0)
+      {
+        call report_api_unavailable
+      }else if(is_buttonpage04>=1&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }else if(is_buttonpage04>=1&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }else if(is_buttonpage04>=1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }else if(is_buttonpage03>=1&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }else if(is_buttonpage03>=1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }else if(is_buttonpage02>=1&&is_buttonpage01>=1)
+      {
+        page buttonpage01
+      }
+    }
+    // Down to Up
+    swipec2=0-swipedy
+    if(swipec<-100)
+    {
+      // Navigate back up the sequence based on active status
+      if(api==0)
+      {
+        call report_api_unavailable
+      }else if(is_buttonpage01>=1&&is_buttonpage02>=1)
+      {
+        page buttonpage02
+      }else if(is_buttonpage01>=1&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }else if(is_buttonpage01>=1&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }else if(is_buttonpage02>=1&&is_buttonpage03>=1)
+      {
+        page buttonpage03
+      }else if(is_buttonpage02>=1&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }else if(is_buttonpage03>=1&&is_buttonpage04>=1)
+      {
+        page buttonpage04
+      }
+    }
+  }
+
+on swipestore.timer:
+  swipex=tch0
+  swipey=tch1
+
+on time.down:
+  settings_timer.en=1
+
+on time.up:
+  settings_timer.en=0
+
+on date.down:
+  settings_timer.en=1
+
+on date.up:
+  settings_timer.en=0
+
+on wifi_icon.down:
+  settings_timer.en=1
+
+on wifi_icon.up:
+  settings_timer.en=0
+
+on bt_notific.up:
+  if(api==1)
+  {
+    page notification
+  }else
+  {
+    call report_api_unavailable
+  }
+
+on bt_entities.up:
+  if(api==1)
+  {
+    if(is_entitypage01>0)
+    {
+      page entitypage01
+    }else if(is_entitypage02>0)
+    {
+      page entitypage02
+    }else if(is_entitypage03>0)
+    {
+      page entitypage03
+    }else if(is_entitypage04>0)
+    {
+      page entitypage04
+    }
+  }else
+  {
+    call report_api_unavailable
+  }
+
+on button07.down:
+  short_click_tm.en=0
+  click_comp.txt="button07"
+  click_timer.en=1
+
+on button07.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on meridiem.down:
+  settings_timer.en=1
+
+on meridiem.up:
+  settings_timer.en=0
+
+on settings_timer.timer:
+  page settings
+
+on button01.down:
+  short_click_tm.en=0
+  click_comp.txt="button01"
+  click_timer.en=1
+
+on button01.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on button02.down:
+  short_click_tm.en=0
+  click_comp.txt="button02"
+  click_timer.en=1
+
+on button02.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on button03.down:
+  short_click_tm.en=0
+  click_comp.txt="button03"
+  click_timer.en=1
+
+on button03.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on click_timer.timer:
+  short_click_tm.en=0
+  click_timer.en=0
+  if(click_comp.txt!="")
+  {
+    lastclick.txt="home,long_click,"+click_comp.txt
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+    click_comp.txt=""
+  }
+
+on button04.down:
+  short_click_tm.en=0
+  click_comp.txt="button04"
+  click_timer.en=1
+
+on button04.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on button05.down:
+  short_click_tm.en=0
+  click_comp.txt="button05"
+  click_timer.en=1
+
+on button05.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on button06.down:
+  short_click_tm.en=0
+  click_comp.txt="button06"
+  click_timer.en=1
+
+on button06.up:
+  click_timer.en=0
+  short_click_tm.en=1
+
+on bt_icon.down:
+  settings_timer.en=1
+
+on bt_icon.up:
+  settings_timer.en=0
+
+on short_click_tm.timer:
+  click_timer.en=0
+  short_click_tm.en=0
+  if(click_comp.txt!="")
+  {
+    lastclick.txt="home,short_click,"+click_comp.txt
+    printh 92
+    prints "localevent",0
+    printh 00
+    prints lastclick.txt,0
+    printh 00
+    printh FF FF FF
+    click_comp.txt=""
+  }
+
+on tm_sync.timer:
+  tm_sync.tim=1000
+  // Items shown on home (vis_home), also when they change while this page is open
+  if(vis_shown.val!=vis_home)
+  {
+    vis_shown.val=vis_home
+    page home_tiles
+  }
+  weather.pic=home.weather.pic
+  time.txt=home.time.txt
+  time.pco=home.time.pco
+  meridiem.txt=home.meridiem.txt
+  meridiem.pco=home.meridiem.pco
+  date.txt=home.date.txt
+  date.pco=home.date.pco
+  outdoor_temp.txt=home.outdoor_temp.txt
+  outdoor_temp.pco=home.outdoor_temp.pco
+  indr_temp.txt=home.indr_temp.txt
+  indr_temp.pco=home.indr_temp.pco
+  indr_temp_icon.txt=home.indr_temp_icon.txt
+  indr_temp_icon.pco=home.indr_temp_icon.pco
+  wifi_icon.txt=home.wifi_icon.txt
+  wifi_icon.pco=home.wifi_icon.pco
+  bt_icon.txt=home.bt_icon.txt
+  bt_icon.pco=home.bt_icon.pco
+  bt_notific.txt=home.bt_notific.txt
+  bt_notific.pco=home.bt_notific.pco
+  value01.txt=home.value01.txt
+  value01.pco=home.value01.pco
+  value01_icon.txt=home.value01_icon.txt
+  value01_icon.pco=home.value01_icon.pco
+  value02.txt=home.value02.txt
+  value02.pco=home.value02.pco
+  value02_icon.txt=home.value02_icon.txt
+  value02_icon.pco=home.value02_icon.pco
+  value03.txt=home.value03.txt
+  value03.pco=home.value03.pco
+  value03_icon.txt=home.value03_icon.txt
+  value03_icon.pco=home.value03_icon.pco
+  value04.txt=home.value04.txt
+  value04.pco=home.value04.pco
+  value04_icon.txt=home.value04_icon.txt
+  value04_icon.pco=home.value04_icon.pco
+  chip_relay1.txt=home.chip_relay1.txt
+  chip_relay1.pco=home.chip_relay1.pco
+  chip_relay2.txt=home.chip_relay2.txt
+  chip_relay2.pco=home.chip_relay2.pco
+  chip_climate.txt=home.chip_climate.txt
+  chip_climate.pco=home.chip_climate.pco
+  chip01.txt=home.chip01.txt
+  chip01.pco=home.chip01.pco
+  chip02.txt=home.chip02.txt
+  chip02.pco=home.chip02.pco
+  chip03.txt=home.chip03.txt
+  chip03.pco=home.chip03.pco
+  chip04.txt=home.chip04.txt
+  chip04.pco=home.chip04.pco
+  chip05.txt=home.chip05.txt
+  chip05.pco=home.chip05.pco
+  chip06.txt=home.chip06.txt
+  chip06.pco=home.chip06.pco
+  chip07.txt=home.chip07.txt
+  chip07.pco=home.chip07.pco
+  button01.txt=home.button01.txt
+  button01.pco=home.button01.pco
+  button02.txt=home.button02.txt
+  button02.pco=home.button02.pco
+  button03.txt=home.button03.txt
+  button03.pco=home.button03.pco
+  button04.txt=home.button04.txt
+  button04.pco=home.button04.pco
+  button05.txt=home.button05.txt
+  button05.pco=home.button05.pco
+  button06.txt=home.button06.txt
+  button06.pco=home.button06.pco
+  button07.txt=home.button07.txt
+  button07.pco=home.button07.pco
+  bt_qrcode.txt=home.bt_qrcode.txt
+  bt_entities.txt=home.bt_entities.txt
+  bt_utilities.txt=home.bt_utilities.txt
+
+on indr_temp.up:
+  // The firmware handles this touch on home: send it as a release of home's indr_temp (same id)
+  printh 65 01
+  prints indr_temp.id,1
+  printh 00 FF FF FF
+
+on outdoor_temp.up:
+  // The firmware handles this touch on home: send it as a release of home's outdoor_temp (same id)
+  printh 65 01
+  prints outdoor_temp.id,1
+  printh 00 FF FF FF
+
+on weather.up:
+  // The firmware handles this touch on home: send it as a release of home's weather (same id)
+  printh 65 01
+  prints weather.id,1
+  printh 00 FF FF FF
+
+on value01.up:
+  // The firmware handles this touch on home: send it as a release of home's value01 (same id)
+  printh 65 01
+  prints value01.id,1
+  printh 00 FF FF FF
+
+on value01_icon.up:
+  // The firmware handles this touch on home: send it as a release of home's value01_icon (same id)
+  printh 65 01
+  prints value01_icon.id,1
+  printh 00 FF FF FF
+
+on value02.up:
+  // The firmware handles this touch on home: send it as a release of home's value02 (same id)
+  printh 65 01
+  prints value02.id,1
+  printh 00 FF FF FF
+
+on value02_icon.up:
+  // The firmware handles this touch on home: send it as a release of home's value02_icon (same id)
+  printh 65 01
+  prints value02_icon.id,1
+  printh 00 FF FF FF
+
+on value03.up:
+  // The firmware handles this touch on home: send it as a release of home's value03 (same id)
+  printh 65 01
+  prints value03.id,1
+  printh 00 FF FF FF
+
+on value03_icon.up:
+  // The firmware handles this touch on home: send it as a release of home's value03_icon (same id)
+  printh 65 01
+  prints value03_icon.id,1
+  printh 00 FF FF FF
+
+on value04.up:
+  // The firmware handles this touch on home: send it as a release of home's value04 (same id)
+  printh 65 01
+  prints value04.id,1
+  printh 00 FF FF FF
+
+on value04_icon.up:
+  // The firmware handles this touch on home: send it as a release of home's value04_icon (same id)
+  printh 65 01
+  prints value04_icon.id,1
+  printh 00 FF FF FF
+
+on indr_temp_icon.up:
+  // The firmware handles this touch on home: send it as a release of home's indr_temp_icon (same id)
+  printh 65 01
+  prints indr_temp_icon.id,1
+  printh 00 FF FF FF
+
+on bt_qrcode.up:
+  // The firmware handles this touch on home: send it as a release of home's bt_qrcode (same id)
+  printh 65 01
+  prints bt_qrcode.id,1
+  printh 00 FF FF FF
+
+on bt_utilities.up:
+  // The firmware handles this touch on home: send it as a release of home's bt_utilities (same id)
+  printh 65 01
+  prints bt_utilities.id,1
+  printh 00 FF FF FF
